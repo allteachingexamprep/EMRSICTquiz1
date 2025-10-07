@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ICT MCQ Quiz — Teaching Exam Special</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .news-ticker {
+            background: linear-gradient(90deg, #dc2626, #ea580c);
+            color: white;
+            padding: 8px 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        header {
+            background: linear-gradient(90deg, #0f172a, #1e3a8a);
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #timer {
+            background: rgba(220, 38, 38, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #fef3c7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 25px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        h2 {
+            margin-top: 0;
+            color: #1e3a8a;
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .question {
+            font-weight: 600;
+            margin: 15px 0;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #0f172a;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #0284c7;
+        }
+        
+        .options label {
+            display: block;
+            margin: 10px 0;
+            padding: 12px 15px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .options label:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(90deg, #0284c7, #0369a1);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+        
+        button:hover {
+            background: linear-gradient(90deg, #0369a1, #075985);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(2, 132, 199, 0.4);
+        }
+        
+        #result {
+            display: none;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-top: 25px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .correct {
+            background: #dcfce7 !important;
+            border: 2px solid #16a34a !important;
+        }
+        
+        .wrong {
+            background: #fecaca !important;
+            border: 2px solid #dc2626 !important;
+        }
+        
+        .social-links {
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            margin: 0 10px;
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #facc15;
+            text-decoration: underline;
+        }
+        
+        .join-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .join-section p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0c4a6e;
+        }
+        
+        .join-section button {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            margin: 0 10px;
+            padding: 12px 25px;
+        }
+        
+        .join-section button:hover {
+            background: linear-gradient(90deg, #15803d, #166534);
+        }
+        
+        #wrongList {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ffedd5, #fed7aa);
+            border-left: 5px solid #ea580c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .question-counter {
+            text-align: right;
+            font-weight: bold;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+        
+        .floating-icons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+        
+        .floating-icons div {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-icons div:nth-child(2) {
+            background: linear-gradient(135deg, #10b981, #059669);
+            animation-delay: 0.5s;
+        }
+        
+        .floating-icons div:nth-child(3) {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                margin: 15px;
+            }
+            
+            .question {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="news-ticker">
+        <div class="news-content">
+            📢 Govt Teacher News:UP शिक्षक भर्ती परीक्षा की नई तिथि जारी | EMRS 2025 के लिए आवेदन प्रक्रिया शुरू | DSSSB TGT 2025 के लिए आवेदन प्रक्रिया शुरू | शिक्षकों के लिए विशेष प्रशिक्षण कार्यक्रम | NEP 2020 के तहत नए पाठ्यक्रम की जानकारी | 
+        </div>
+    </div>
+    
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                💻 ICT MCQ Quiz — शिक्षण परीक्षा विशेष
+            </div>
+            <div id="timer">05:00</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>🎯 सूचना एवं संचार प्रौद्योगिकी (ICT) महत्वपूर्ण प्रश्न</h2>
+        
+        <div class="question-counter" id="counter">प्रश्न 1/15</div>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div id="quiz"></div>
+        <div style="text-align:center;">
+            <button id="nextBtn" onclick="nextQuestion()" style="display:none;">अगला प्रश्न ➜</button>
+        </div>
+        <div id="result"></div>
+        <div id="wrongList"></div>
+    </div>
+    
+    <div class="floating-icons">
+        <div>📚</div>
+        <div>💻</div>
+        <div>🔔</div>
+    </div>
+
+    <footer>
+        © 2025 ICT Quizzes | Created by Anurag | Govt Teacher News Updates
+        <div class="social-links">
+            <a href="https://t.me/Govteacherupdates" target="_blank">Join Telegram</a> |
+            <a href="https://www.youtube.com/channel/UC7dTV-yw2CdSdm_xHmtUraA" target="_blank">YouTube Channel</a> |
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        const quizData = [
+            {q:"ICT का पूर्ण रूप क्या है?",options:["इंटरनेट कंप्यूटर टेक्नोलॉजी","इंफॉर्मेशन कंट्रोल टूल","इंफॉर्मेशन एंड कम्युनिकेशन टेक्नोलॉजी","इंटीग्रेटेड कंप्यूटर तकनीक"],a:"इंफॉर्मेशन एंड कम्युनिकेशन टेक्नोलॉजी"},
+            {q:"शिक्षा में ई-लर्निंग (E-Learning) का मुख्य माध्यम क्या है?",options:["पुस्तकें","ब्लैकबोर्ड","इलेक्ट्रॉनिक मीडिया (इंटरनेट, कंप्यूटर)","नोट्स"],a:"इलेक्ट्रॉनिक मीडिया (इंटरनेट, कंप्यूटर)"},
+            {q:"CPU का पूर्ण रूप क्या है, जिसे कंप्यूटर का 'मस्तिष्क' कहा जाता है?",options:["कंट्रोल प्रोसेसिंग यूनिट","सेंट्रल पावर यूनिट","सेंट्रल प्रोसेसिंग यूनिट","कंप्यूटर प्रोग्राम यूनिट"],a:"सेंट्रल प्रोसेसिंग यूनिट"},
+            {q:"निम्न में से कौन एक आउटपुट डिवाइस (Output Device) का उदाहरण है?",options:["माउस","स्कैनर","कीबोर्ड","प्रिंटर"],a:"प्रिंटर"},
+            {q:"वेब ब्राउज़र (Web Browser) क्या है?",options:["एक प्रकार का वायरस","एक हार्डवेयर डिवाइस","एक सॉफ्टवेयर जो वेब पेजों तक पहुंचने में मदद करता है","एक नेटवर्क केबल"],a:"एक सॉफ्टवेयर जो वेब पेजों तक पहुंचने में मदद करता है"},
+            {q:"RAM किस प्रकार की मेमोरी है?",options:["स्थायी मेमोरी (Permanent Memory)","सहायक मेमोरी (Auxiliary Memory)","अस्थायी या परिवर्तनशील मेमोरी (Volatile Memory)","केवल रीड-ओनली मेमोरी"],a:"अस्थायी या परिवर्तनशील मेमोरी (Volatile Memory)"},
+            {q:"भारत सरकार द्वारा शुरू किया गया MOOCs (मैसिव ओपन ऑनलाइन कोर्सेज) प्लेटफॉर्म कौन सा है?",options:["दीक्षा (DIKSHA)","स्वयं (SWAYAM)","ई-पाठशाला","निष्ठा (NISHTHA)"],a:"स्वयं (SWAYAM)"},
+            {q:"एक किलोबाइट (KB) में कितने बाइट्स होते हैं?",options:["1000","1024","8","1048"],a:"1024"},
+            {q:"कंप्यूटर में डेटा को स्थायी रूप से (Permanently) कहाँ स्टोर किया जाता है?",options:["RAM","CPU","हार्ड डिस्क (Hard Disk)","कैश मेमोरी"],a:"हार्ड डिस्क (Hard Disk)"},
+            {q:"ई-मेल (E-mail) पते के दो मुख्य भाग कौन से हैं?",options:["उपयोगकर्ता नाम और पासवर्ड","उपयोगकर्ता नाम और डोमेन नाम","प्रोटोकॉल और डोमेन नाम","सर्वर और क्लाइंट"],a:"उपयोगकर्ता नाम और डोमेन नाम"},
+            {q:"कंप्यूटर में 'OS' का पूरा नाम क्या है?",options:["ऑपरेटिंग सिस्टम","ऑपरेशन सॉफ्टवेयर","ऑफिस सिस्टम","ऑनलाइन सर्विस"],a:"ऑपरेटिंग सिस्टम"},
+            {q:"कंप्यूटर वायरस क्या है?",options:["एक हार्डवेयर डिवाइस","एक प्रकार का सॉफ्टवेयर जो कंप्यूटर को नुकसान पहुंचा सकता है","एक एंटीवायरस प्रोग्राम","एक प्रकार की मेमोरी"],a:"एक प्रकार का सॉफ्टवेयर जो कंप्यूटर को नुकसान पहुंचा सकता है"},
+            {q:"इंटरनेट पर 'URL' का पूरा नाम क्या है?",options:["यूनिवर्सल रिसोर्स लोकेटर","यूनाइटेड रीडिंग लिंक","यूजर रिसोर्स लैंग्वेज","यूनिवर्सल रीडिंग लिंक"],a:"यूनिवर्सल रिसोर्स लोकेटर"},
+            {q:"कंप्यूटर में 'PDF' फाइल फॉर्मेट का पूरा नाम क्या है?",options:["पोर्टेबल डॉक्यूमेंट फॉर्मेट","पर्सनल डेटा फाइल","प्रोटेक्टेड डॉक्यूमेंट फॉर्मेट","प्रिंट डिजाइन फॉर्मेट"],a:"पोर्टेबल डॉक्यूमेंट फॉर्मेट"},
+            {q:"कंप्यूटर कीबोर्ड पर 'Ctrl + C' का उपयोग किस लिए किया जाता है?",options:["कॉपी करने के लिए","कट करने के लिए","पेस्ट करने के लिए","क्लोज करने के लिए"],a:"कॉपी करने के लिए"}
+        ];
+
+        // Timer Logic
+        let time = 300;
+        const timerEl = document.getElementById("timer");
+        const timer = setInterval(()=>{
+            const m = Math.floor(time/60);
+            const s = time%60;
+            timerEl.textContent = `${m}:${s<10?"0":""}${s}`;
+            time--;
+            if(time<0){
+                clearInterval(timer);
+                showResult();
+            }
+        },1000);
+
+        let current = 0, score = 0, wrongList = [];
+
+        function renderQuestion(){
+            const qBox = document.getElementById("quiz");
+            if(current >= quizData.length){ showResult(); return; }
+            
+            // Update progress bar and counter
+            document.getElementById("counter").textContent = `प्रश्न ${current+1}/${quizData.length}`;
+            document.getElementById("progress").style.width = `${((current+1)/quizData.length)*100}%`;
+            
+            const q = quizData[current];
+            const shuffled = [...q.options].sort(()=>Math.random()-0.5);
+            qBox.innerHTML = `<div class='question'>${current+1}. ${q.q}</div>
+            <div class='options'>
+                ${shuffled.map(o=>`<label><input type='radio' name='opt' value='${o}'> ${o}</label>`).join('')}
+            </div>`;
+            document.getElementById("nextBtn").style.display="none";
+            qBox.querySelectorAll("input").forEach(inp=>{
+                inp.addEventListener("change",()=>{
+                    const val = inp.value;
+                    const labels = qBox.querySelectorAll("label");
+                    labels.forEach(l=>{
+                        const text = l.innerText.trim();
+                        if(text===q.a) l.classList.add("correct");
+                        if(text===val && val!==q.a) l.classList.add("wrong");
+                    });
+                    if(val===q.a) score++;
+                    else wrongList.push({question:q.q, correct:q.a});
+                    document.getElementById("nextBtn").style.display="inline-block";
+                    qBox.querySelectorAll("input").forEach(i=>i.disabled=true);
+                });
+            });
+        }
+
+        function nextQuestion(){
+            current++;
+            renderQuestion();
+        }
+
+        function showResult(){
+            clearInterval(timer);
+            let wrongHTML = "";
+            if(wrongList.length > 0){
+                wrongHTML = `<div class='wrong-list'><b>❌ आपके ये प्रश्न गलत हुए हैं, कृपया नोट कर लें:</b><ul>` +
+                    wrongList.map(item => `<li>${item.question} → ✅ सही उत्तर: ${item.correct}</li>`).join('') +
+                    `</ul></div>`;
+            } else {
+                wrongHTML = `<p style="color:green; font-size: 20px; padding: 15px;">🎉 शानदार! आपने सभी उत्तर सही दिए हैं!</p>`;
+            }
+
+            document.querySelector(".container").innerHTML=`
+                <h2>🎯 क्विज़ परिणाम</h2>
+                <p style="font-size: 22px; margin: 15px 0;">आपका स्कोर: <strong>${score} / ${quizData.length}</strong></p>
+                <p>⏱️ समय समाप्त या आपने सभी प्रश्न पूरे कर लिए!</p>
+                ${wrongHTML}
+                <div class="join-section">
+                    <p>क्या आपने हमें ज्वाइन किया?</p>
+                    <button onclick="alert('धन्यवाद! आपने हमें ज्वाइन किया।')">हाँ</button>
+                    <button onclick="alert('आप जब चाहें ज्वाइन कर सकते हैं।')">नहीं</button>
+                    <p style="font-size:14px; margin-top:15px; color:#475569;">हमारे चैनल पर अधिक अध्ययन सामग्री के लिए जाएं:</p>
+                    <div class="social-links">
+                        <a href="https://t.me/Govteacherupdates" target="_blank">Telegram चैनल ज्वाइन करें</a> |
+                        <a href="https://www.youtube.com/channel/UC7dTV-yw2CdSdm_xHmtUraA" target="_blank">YouTube चैनल देखें</a>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top: 20px;"><button onclick="window.location.reload();">🔁 दोबारा प्रयास करें</button></div>`;
+        }
+        renderQuestion();
+    </script>
+</body>
+</html>
